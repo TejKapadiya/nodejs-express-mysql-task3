@@ -1,0 +1,6 @@
+const SELECT_ALL_FROM_LANG = 'SELECT * FROM language';
+const WHERE_TITLE_LIKE = 'WHERE title LIKE ';
+export {
+    SELECT_ALL_FROM_LANG,
+    WHERE_TITLE_LIKE
+}
