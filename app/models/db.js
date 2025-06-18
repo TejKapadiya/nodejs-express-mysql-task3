@@ -1,11 +1,21 @@
-const mysql = require("mysql2");
-const dbConfig = require("../config/db.config.js");
+// db.js
+const mysql = require('mysql2');
+require('dotenv').config();
 
-var connection = mysql.createPool({
-  host: dbConfig.HOST,
-  user: dbConfig.USER,
-  password: dbConfig.PASSWORD,
-  database: dbConfig.DB
+const db = mysql.createConnection({
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME
 });
 
-module.exports = connection;
+db.connect((err) => {
+  if (err) {
+    console.error('❌ DB connection error:', err.message);
+    return;
+  }
+  console.log('✅ Connected to Railway MySQL');
+});
+
+module.exports = db;
