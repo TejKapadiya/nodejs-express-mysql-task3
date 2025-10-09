@@ -26,7 +26,7 @@ async function createDatabase() {
     });
 
     try {
-    await sequelize.query(`CREATE DATABASE IF NOT EXISTS \`${dbConfig.DB}\`;`);
+        await sequelize.query(`CREATE DATABASE IF NOT EXISTS \`${dbConfig.DB}\`;`);
         console.log(`Database "${dbConfig.DB}" created successfully!`);
 
     } catch (err) {
@@ -34,16 +34,47 @@ async function createDatabase() {
 
     } finally {
         await sequelize.close();
-
     }
-
-    console.log(`Database "${dbConfig.DB}" created successfully!`);
 }
 
 async function createTables() {
-    console.log(`Tables "${dbConfig.DB}" created successfully!`)
+    const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
+        host: dbConfig.HOST,
+        dialect: dbConfig.DIALECT,
+    });
+    
+    // every table should be imported as it follows:
+    const { TutorialModel } = require("../models/tutorial.model.js");
+    // the model should be added to "modelNameList":
+    const modelNameList = [TutorialModel];
+
+    for (const modelDef of modelNameList) {
+        const attributes = modelDef.getAttributes();
+        sequelize.define(
+            modelDef.name,
+            attributes,
+            {
+                ...(modelDef.options || {}),
+                tableName: modelDef.options?.tableName ?? modelDef.tableName
+            }
+        );
+    }
+
+    try {
+        await sequelize.sync({ force: true });
+        console.log(`All tables created/updated successfully in database "${dbConfig.DB}"!`);
+    } catch (err) {
+        console.error(`Failed to create tables:`, err);
+    } finally {
+        await sequelize.close();
+    }
 }
 
-createDatabase();
+async function init() {
+    await createDatabase();
+    await createTables();
+}
+
+init();
 
 // module.exports = { createDatabase, createTables }; // uncomment line to export function

@@ -1,4 +1,6 @@
 const sql = require("./db.js");
+const dbConfig = require("../config/db.config.js");
+const { Sequelize, DataTypes } = require('sequelize');
 
 // constructor
 const Tutorial = function(tutorial) {
@@ -6,6 +8,35 @@ const Tutorial = function(tutorial) {
   this.description = tutorial.description;
   this.published = tutorial.published;
 };
+
+// connecting to database
+const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
+  host: dbConfig.HOST,
+  dialect: dbConfig.DIALECT,
+});
+
+// example table definition
+const TutorialModel = sequelize.define('Tutorial', {
+  id: {
+    type: DataTypes.INTEGER(11),
+    primaryKey: true,
+    autoIncrement: true,
+  },
+  title: {
+    type: DataTypes.TEXT,
+    allowNull: false,
+  },
+  description: {
+    type: DataTypes.STRING,
+  },
+  published: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: false,
+  }
+}, {
+  tableName: 'tutorials',
+  timestamps: true,
+});
 
 Tutorial.create = (newTutorial, result) => {
   sql.query("INSERT INTO tutorials SET ?", newTutorial, (err, res) => {
@@ -126,4 +157,4 @@ Tutorial.removeAll = result => {
   });
 };
 
-module.exports = Tutorial;
+module.exports = { Tutorial, TutorialModel };
