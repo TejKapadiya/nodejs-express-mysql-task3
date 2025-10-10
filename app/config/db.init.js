@@ -45,6 +45,7 @@ async function createTables() {
 
   // every table should be imported as it follows:
   const { TutorialModel } = require("../models/tutorial.model.js");
+  
   // the model should be added to "modelNameList":
   const modelNameList = [TutorialModel];
 

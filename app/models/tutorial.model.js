@@ -15,7 +15,7 @@ const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
   dialect: dbConfig.DIALECT,
 });
 
-// example table definition
+// example table definition (every table model should be exported in the last line)
 const TutorialModel = sequelize.define('Tutorial', {
   id: {
     type: DataTypes.INTEGER(11),
@@ -157,4 +157,5 @@ Tutorial.removeAll = result => {
   });
 };
 
+// add here modules to export
 module.exports = { Tutorial, TutorialModel };
