@@ -18,7 +18,7 @@ app.use(express.urlencoded({ extended: true })); /* bodyParser.urlencoded() is d
 
 // simple route
 app.get("/", (req, res) => {
-  res.json({ message: "Welcome to My application." });
+  res.json({ message: "Welcome to My Application." });
 });
 
 require("./app/routes/tutorial.routes.js")(app);
